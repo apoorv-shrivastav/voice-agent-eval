@@ -1,0 +1,58 @@
+{
+  "config": {
+    "name": "demo",
+    "data": "data/kestrel",
+    "callers": [
+      "piper-amy",
+      "piper-ryan",
+      "piper-alan"
+    ],
+    "channels": [
+      {
+        "name": "clean",
+        "kind": "clean"
+      },
+      {
+        "name": "phone",
+        "kind": "phone"
+      },
+      {
+        "name": "phone-snr15",
+        "kind": "phone",
+        "snr_db": 15
+      },
+      {
+        "name": "phone-snr5",
+        "kind": "phone",
+        "snr_db": 5
+      }
+    ],
+    "noise_seeds": 2,
+    "asr": [
+      "moonshine-tiny",
+      "whisper-tiny.en",
+      "parakeet-tdt-0.6b"
+    ],
+    "agents": [
+      {
+        "name": "rules",
+        "type": "rules"
+      },
+      {
+        "name": "rules-digits",
+        "type": "rules",
+        "digit_homophones": true
+      }
+    ],
+    "agent_voice": "piper-amy",
+    "endpointing_ms": 500,
+    "judge": "oracle",
+    "reuse_identical_transcripts": true
+  },
+  "version": "0.1.0",
+  "created_utc": "20261202-030555",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "scenarios": 42,
+  "rows": 4536
+}

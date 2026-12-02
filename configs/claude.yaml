@@ -1,0 +1,19 @@
+# Compare a large and a fast Claude model behind the same voice pipeline.
+# Needs ANTHROPIC_API_KEY (or `ant auth login`). Each call is 1-3 API requests;
+# identical transcripts are answered once and reused.
+name: claude
+data: data/kestrel
+callers: [piper-amy, piper-ryan, piper-alan]
+channels:
+  - {name: phone, kind: phone}
+  - {name: phone-snr5, kind: phone, snr_db: 5}
+noise_seeds: 1
+asr: [moonshine-tiny, parakeet-tdt-0.6b]
+agents:
+  - {name: rules, type: rules}
+  - {name: claude-opus, type: claude, model: claude-opus-5-5, effort: low}
+  - {name: claude-haiku, type: claude, model: claude-haiku-5-5, effort: low}
+agent_voice: piper-amy
+endpointing_ms: 500
+judge: claude               # LLM-as-judge on transcripts; calibrate with `vae calibrate`
+judge_model: claude-opus-5-5

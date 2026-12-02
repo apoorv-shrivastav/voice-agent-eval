@@ -1,0 +1,13 @@
+order_id,status,carrier,ship_date,eta,items
+48213,shipped,UPS,2026-11-30,2026-12-04,Ridgeline 2-person tent
+51907,delivered,FedEx,2026-11-20,2026-11-24,Trailrunner shoes
+30466,processing,,,,"Summit down jacket, wool socks"
+72158,shipped,USPS,2026-12-01,2026-12-05,Alpine trekking poles
+19384,delivered,UPS,2026-11-12,2026-11-15,Canyon 40L backpack
+66025,processing,,,,Basecamp camp stove
+85731,shipped,FedEx,2026-11-29,2026-12-03,Glacier sleeping bag
+24690,cancelled,,,,Headlamp
+93152,shipped,UPS,2026-12-02,2026-12-08,Kestrel rain shell
+40879,delivered,USPS,2026-11-18,2026-11-22,Insulated water bottle
+57314,processing,,,,Packable hammock
+11846,shipped,USPS,2026-11-28,2026-12-03,Trail map set

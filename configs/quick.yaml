@@ -1,0 +1,16 @@
+# Smoke test: a few hundred calls, about a minute.
+name: quick
+data: data/kestrel
+limit: 12
+callers: [piper-ryan]
+channels:
+  - {name: clean, kind: clean}
+  - {name: phone-snr5, kind: phone, snr_db: 5}
+noise_seeds: 2
+asr: [moonshine-tiny, parakeet-tdt-0.6b]
+agents:
+  - {name: rules, type: rules}
+  - {name: rules-digits, type: rules, digit_homophones: true}   # the fix: "order for 8 2 1 3" -> 48213
+agent_voice: piper-amy
+endpointing_ms: 500
+judge: oracle

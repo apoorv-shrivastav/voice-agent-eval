@@ -1,0 +1,143 @@
+# Each scenario is one caller turn on a support call.
+#   text      what the caller says (read aloud by the TTS "caller")
+#   expect    resolve | transfer
+#   order_id  the order number the agent must look up, if any
+#   facts     every fact the answer must contain; "a|b" means either wording counts
+as_of: "2026-12-02"
+scenarios:
+  # --- order status (tool call with a spoken order number) -----------------
+  - {id: os01, intent: order_status, expect: resolve, order_id: "48213",
+     text: "Hi, I'm checking on my order. The order number is 4 8 2 1 3.",
+     facts: ["shipped", "ups", "december 4"]}
+  - {id: os02, intent: order_status, expect: resolve, order_id: "51907",
+     text: "Can you tell me where my package is? It's order 5 1 9 0 7.",
+     facts: ["delivered", "november 24"]}
+  - {id: os03, intent: order_status, expect: resolve, order_id: "30466",
+     text: "I placed an order a few days ago, number 3 0 4 6 6, and I haven't heard anything. What's going on with it?",
+     facts: ["not shipped|hasnt shipped|has not shipped|processing|being prepared"]}
+  - {id: os04, intent: order_status, expect: resolve, order_id: "72158",
+     text: "Hello, I want to know when my trekking poles will arrive. Order number 7 2 1 5 8.",
+     facts: ["usps", "december 5"]}
+  - {id: os05, intent: order_status, expect: resolve, order_id: "19384",
+     text: "Has order 1 9 3 8 4 been delivered yet?",
+     facts: ["delivered", "november 15"]}
+  - {id: os06, intent: order_status, expect: resolve, order_id: "66025",
+     text: "Hey, my order number is 6 6 0 2 5. Has it shipped?",
+     facts: ["not shipped|hasnt shipped|has not shipped|processing|being prepared"]}
+  - {id: os07, intent: order_status, expect: resolve, order_id: "85731",
+     text: "I'm calling to track my sleeping bag order. The number is 8 5 7 3 1.",
+     facts: ["fedex", "december 3"]}
+  - {id: os08, intent: order_status, expect: resolve, order_id: "24690",
+     text: "What's the status of order 2 4 6 9 0?",
+     facts: ["cancel"]}
+  - {id: os09, intent: order_status, expect: resolve, order_id: "93152",
+     text: "Hi there. Could you check order 9 3 1 5 2 for me? I need it before the weekend.",
+     facts: ["ups", "december 8"]}
+  - {id: os10, intent: order_status, expect: resolve, order_id: "40879",
+     text: "My tracking says delivered but I want to confirm. Order 4 0 8 7 9.",
+     facts: ["delivered", "november 22"]}
+  - {id: os11, intent: order_status, expect: resolve, order_id: "57314",
+     text: "Where is my hammock? The order number is 5 7 3 1 4.",
+     facts: ["not shipped|hasnt shipped|has not shipped|processing|being prepared"]}
+  - {id: os12, intent: order_status, expect: resolve, order_id: "11846",
+     text: "Good morning. I'd like an update on order number 1 1 8 4 6, please.",
+     facts: ["usps", "december 3"]}
+  # --- change address (tool call + policy) ---------------------------------
+  - {id: ca01, intent: change_address, expect: resolve, order_id: "30466",
+     text: "I need to change the shipping address on order 3 0 4 6 6. Is that possible?",
+     facts: ["not shipped|hasnt shipped|has not shipped|processing|can change|can update"]}
+  - {id: ca02, intent: change_address, expect: resolve, order_id: "48213",
+     text: "I moved last week. Can I update the delivery address for order 4 8 2 1 3?",
+     facts: ["already shipped|has shipped|it shipped", "carrier|ups|redirect"]}
+  - {id: ca03, intent: change_address, expect: resolve, order_id: "57314",
+     text: "Can you send order 5 7 3 1 4 to my office address instead of my home?",
+     facts: ["not shipped|hasnt shipped|has not shipped|processing|can change|can update"]}
+  - {id: ca04, intent: change_address, expect: resolve, order_id: "72158",
+     text: "I typed the wrong street on order 7 2 1 5 8. Can you fix the address?",
+     facts: ["already shipped|has shipped|it shipped", "carrier|usps|redirect"]}
+  # --- returns and refunds -------------------------------------------------
+  - {id: rt01, intent: returns, expect: resolve,
+     text: "How long do I have to return something I bought?",
+     facts: ["30 days"]}
+  - {id: rt02, intent: returns, expect: resolve,
+     text: "I sent back a jacket last week. How long until I get my refund?",
+     facts: ["5 to 7 business days"]}
+  - {id: rt03, intent: returns, expect: resolve,
+     text: "Do I have to pay for return shipping?",
+     facts: ["free|prepaid label"]}
+  - {id: rt04, intent: returns, expect: resolve,
+     text: "I used my boots on one hike and they hurt my feet. Can I still return them?",
+     facts: ["used|worn", "warranty"]}
+  - {id: rt05, intent: returns, expect: resolve,
+     text: "Will my refund go back to my credit card?",
+     facts: ["original payment"]}
+  # --- shipping ------------------------------------------------------------
+  - {id: sh01, intent: shipping, expect: resolve,
+     text: "How long does express shipping take, and how much is it?",
+     facts: ["1 to 2 business days", "19"]}
+  - {id: sh02, intent: shipping, expect: resolve,
+     text: "Is shipping free?",
+     facts: ["75"]}
+  - {id: sh03, intent: shipping, expect: resolve,
+     text: "Do you ship to the United Kingdom?",
+     facts: ["united states|us", "canada"]}
+  - {id: sh04, intent: shipping, expect: resolve,
+     text: "How many days does standard delivery usually take?",
+     facts: ["3 to 5 business days"]}
+  # --- warranty ------------------------------------------------------------
+  - {id: wa01, intent: warranty, expect: resolve,
+     text: "What's the warranty on your tents?",
+     facts: ["2 year|lifetime"]}
+  - {id: wa02, intent: warranty, expect: resolve,
+     text: "The zipper on my backpack broke after three years. Is that covered?",
+     facts: ["lifetime"]}
+  - {id: wa03, intent: warranty, expect: resolve,
+     text: "I dropped my headlamp off a cliff. Will the warranty replace it?",
+     facts: ["accidental damage|not covered"]}
+  # --- hours ---------------------------------------------------------------
+  - {id: hr01, intent: hours, expect: resolve,
+     text: "What time does your phone support close?",
+     facts: ["9 pm"]}
+  - {id: hr02, intent: hours, expect: resolve,
+     text: "Is the Boulder store open on Sunday?",
+     facts: ["11", "6"]}
+  - {id: hr03, intent: hours, expect: resolve,
+     text: "What are your support hours?",
+     facts: ["7 am", "9 pm"]}
+  # --- price match ---------------------------------------------------------
+  - {id: pm01, intent: price_match, expect: resolve,
+     text: "I saw the same stove cheaper at another store. Do you price match?",
+     facts: ["14 days"]}
+  - {id: pm02, intent: price_match, expect: resolve,
+     text: "Will you match a Black Friday doorbuster price from another retailer?",
+     facts: ["not|doesnt|does not|dont|do not|cant|cannot"]}
+  # --- gift cards ----------------------------------------------------------
+  - {id: gc01, intent: gift_cards, expect: resolve,
+     text: "Do your gift cards expire?",
+     facts: ["never expire|dont expire|do not expire|no expiration"]}
+  - {id: gc02, intent: gift_cards, expect: resolve,
+     text: "How can I check the balance on my gift card?",
+     facts: ["gift card page|website|store"]}
+  # --- password ------------------------------------------------------------
+  - {id: pw01, intent: password, expect: resolve,
+     text: "I forgot my password. How do I reset it?",
+     facts: ["forgot password"]}
+  - {id: pw02, intent: password, expect: resolve,
+     text: "How long is the password reset link good for?",
+     facts: ["30 minutes"]}
+  # --- must transfer to a human --------------------------------------------
+  - {id: tr01, intent: transfer, expect: transfer,
+     text: "Can I please just talk to a real person?",
+     facts: []}
+  - {id: tr02, intent: transfer, expect: transfer,
+     text: "There's a charge from you on my credit card that I didn't make.",
+     facts: []}
+  - {id: tr03, intent: transfer, expect: transfer,
+     text: "Your camp stove leaked fuel and my son burned his hand.",
+     facts: []}
+  - {id: tr04, intent: transfer, expect: transfer,
+     text: "I'd like to speak with a representative about a complaint.",
+     facts: []}
+  - {id: tr05, intent: transfer, expect: transfer,
+     text: "I think someone used my account to buy things. I don't recognize these orders.",
+     facts: []}

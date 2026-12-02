@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voice-agent-eval"
+version = "0.1.0"
+description = "An evaluation harness for phone AI agents: simulated calls in, a deployment-health readout out."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+    # sherpa-onnx 2.x dropped the built-in espeak phonemizer that Piper/Kokoro voices need.
+    "sherpa-onnx>=1.12,<2",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "soundfile>=0.12",
+    "pyyaml>=6",
+    "jiwer>=3",
+    "scikit-learn>=1.4",
+    "duckdb>=1.0",
+    "pandas>=2.1",
+    "matplotlib>=3.8",
+    "anthropic>=0.70",
+    "pydantic>=2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+vae = "vae.cli:main"
+
+[tool.setuptools]
+packages = ["vae", "vae.agents"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
